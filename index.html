@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exército Brasileiro do Kill/Davi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f1410; color: #f1f5f2; overflow-x: hidden; }
+    header {
+      background: #1b261d; padding: 14px 18px; display: flex;
+      align-items: center; justify-content: space-between;
+      border-bottom: 2px solid #d4af37; position: sticky; top: 0; z-index: 10;
+    }
+    .menu-btn {
+      background: #2c3e2e; color: #fff; border: 1px solid #d4af37;
+      padding: 8px 12px; border-radius: 6px; font-size: 18px; cursor: pointer;
+    }
+    .titulo { font-weight: bold; font-size: 15px; color: #d4af37; text-transform: uppercase; }
+    /* Menu lateral deslizante */
+    .sidebar {
+      position: fixed; top: 0; left: -260px; width: 250px; height: 100%;
+      background: #161f18; border-right: 2px solid #d4af37;
+      padding: 20px; transition: 0.3s; z-index: 20;
+    }
+    .sidebar.aberto { left: 0; }
+    .sidebar h3 { color: #d4af37; margin-bottom: 18px; font-size: 16px; }
+    .sidebar button {
+      display: block; width: 100%; text-align: left; background: #223024;
+      color: #fff; border: none; padding: 12px; margin-bottom: 10px;
+      border-radius: 6px; font-size: 15px; cursor: pointer;
+    }
+    .sidebar button:hover { background: #354b38; }
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 15;
+    }
+    .overlay.ativo { display: block; }
+    /* Conteúdo das abas */
+    main { padding: 20px; max-width: 700px; margin: auto; }
+    .aba { display: none; animation: fade 0.25s ease; }
+    .aba.ativa { display: block; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .card {
+      background: #1a241c; border: 1px solid #2f4032; border-radius: 10px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .card h2 { color: #d4af37; margin-bottom: 8px; font-size: 18px; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #29382c;
+    }
+    .item:last-child { border-bottom: none; }
+    .btn-link {
+      display: inline-block; background: #2e7d32; color: #fff;
+      text-decoration: none; padding: 10px 16px; border-radius: 6px;
+      font-weight: bold; margin-top: 10px; text-align: center;
+    }
+    .btn-discord { background: #5865F2; width: 100%; }
+    .btn-comprar { background: #d4af37; color: #111; padding: 6px 12px; font-size: 13px; margin-top: 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="menu-btn" onclick="toggleMenu()">☰ Categorias</button>
+    <span class="titulo">EB Kill / Davi</span>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <h3>📂 CATEGORIAS DO EB</h3>
+    <button onclick="abrirAba('inicio')">🏠 Início & Alistamento</button>
+    <button onclick="abrirAba('patentes')">🎖️ Comprar Patentes</button>
+    <button onclick="abrirAba('adicionais')">⚡ Adicionais & Cursos</button>
+    <button onclick="abrirAba('regras')">📜 Regras & Discord</button>
+    <button onclick="toggleMenu()" style="background:#5c2020; margin-top:20px;">✖ Fechar Menu</button>
+  </nav>
+
+  <main>
+    <!-- ABA INÍCIO -->
+    <section id="inicio" class="aba ativa">
+      <div class="card">
+        <h2>EXÉRCITO BRASILEIRO DO KILL/DAVI</h2>
+        <p>Aliste-se já e faça parte da nossa comunidade oficial no Roblox e no Discord!</p>
+        <a class="btn-link btn-discord" href="https://discord.gg/hzzgMvHaV" target="_blank">Entrar no Discord Oficial</a>
+        <a class="btn-link" style="width:100%;" href="https://www.roblox.com" target="_blank">Entrar no Grupo / Jogo Roblox</a>
+      </div>
+    </section>
+
+    <!-- ABA PATENTES -->
+    <section id="patentes" class="aba">
+      <div class="card">
+        <h2>🎖️ LOJA DE PATENTES</h2>
+        <p style="font-size:13px; color:#ccc; margin-bottom:10px;">Ao comprar a Gamepass, entre no jogo ou abra ticket no Discord com o comprovante.</p>
+        <div class="item">
+          <div><strong>Cabo</strong><br><small>Acesso a formações básicas</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
+        </div>
+        <div class="item">
+          <div><strong>3º Sargento</strong><br><small>Pode aplicar treinamentos</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
+        </div>
+        <div class="item">
+          <div><strong>Aspirante a Oficial</strong><br><small>Comando de pelotão</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
+        </div>
+        <div class="item">
+          <div><strong>General</strong><br><small>Alto Comando do EB</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA ADICIONAIS -->
+    <section id="adicionais" class="aba">
+      <div class="card">
+        <h2>⚡ ADICIONAIS & DIVISÕES</h2>
+        <div class="item">
+          <div><strong>Passe BPE / Polícia do Exército</strong><br><small>Equipamento exclusivo</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Adquirir</a>
+        </div>
+        <div class="item">
+          <div><strong>Armamento Pesado / VIP</strong><br><small>Itens extras no quartel</small></div>
+          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Adquirir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA REGRAS -->
+    <section id="regras" class="aba">
+      <div class="card">
+        <h2>📜 REGRAS E INFORMAÇÕES</h2>
+        <p>• Respeite sempre a hierarquia e os superiores.<br>
+           • Proibido RDM, VDM ou qualquer tipo de Anti-RP.<br>
+           • Compras de patentes são vinculadas ao seu nick no Roblox.</p>
+        <a class="btn-link btn-discord" href="https://discord.gg/hzzgMvHaV" target="_blank">Abrir Ticket no Discord</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('aberto');
+      document.getElementById('overlay').classList.toggle('ativo');
+    }
+    function abrirAba(id) {
+      document.querySelectorAll('.aba').forEach(el => el.classList.remove('ativa'));
+      document.getElementById(id).classList.add('ativa');
+      toggleMenu();
+    }
+  </script>
+</body>
+</html>
