@@ -3,152 +3,438 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exército Brasileiro do Kill/Davi</title>
+  <title>EB Kill/Davi — Painel & Loja</title>
   <style>
+    :root {
+      --bg: #070b08;
+      --surface: #111813;
+      --surface-2: #18221b;
+      --border: #243529;
+      --neon: #16e06b;
+      --neon-glow: rgba(22, 224, 107, 0.28);
+      --gold: #d4af37;
+      --text: #f3f7f4;
+      --muted: #98a89d;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #0f1410; color: #f1f5f2; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+      overflow-x: hidden;
+    }
+
+    /* Topo */
     header {
-      background: #1b261d; padding: 14px 18px; display: flex;
-      align-items: center; justify-content: space-between;
-      border-bottom: 2px solid #d4af37; position: sticky; top: 0; z-index: 10;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 16, 12, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .menu-btn {
-      background: #2c3e2e; color: #fff; border: 1px solid #d4af37;
-      padding: 8px 12px; border-radius: 6px; font-size: 18px; cursor: pointer;
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      width: 40px; height: 40px; font-size: 18px; cursor: pointer;
     }
-    .titulo { font-weight: bold; font-size: 15px; color: #d4af37; text-transform: uppercase; }
-    /* Menu lateral deslizante */
-    .sidebar {
-      position: fixed; top: 0; left: -260px; width: 250px; height: 100%;
-      background: #161f18; border-right: 2px solid #d4af37;
-      padding: 20px; transition: 0.3s; z-index: 20;
+    .header-title { font-size: 17px; font-weight: bold; }
+    .badge-eb {
+      font-size: 11px; color: var(--neon); background: rgba(22, 224, 107, 0.12);
+      border: 1px solid rgba(22, 224, 107, 0.35); padding: 4px 8px; border-radius: 999px;
+      font-weight: bold;
     }
-    .sidebar.aberto { left: 0; }
-    .sidebar h3 { color: #d4af37; margin-bottom: 18px; font-size: 16px; }
-    .sidebar button {
-      display: block; width: 100%; text-align: left; background: #223024;
-      color: #fff; border: none; padding: 12px; margin-bottom: 10px;
-      border-radius: 6px; font-size: 15px; cursor: pointer;
-    }
-    .sidebar button:hover { background: #354b38; }
+
+    /* Menu lateral estilo painel */
     .overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 15;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.68); z-index: 35;
     }
     .overlay.ativo { display: block; }
-    /* Conteúdo das abas */
-    main { padding: 20px; max-width: 700px; margin: auto; }
-    .aba { display: none; animation: fade 0.25s ease; }
-    .aba.ativa { display: block; }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-    .card {
-      background: #1a241c; border: 1px solid #2f4032; border-radius: 10px;
-      padding: 16px; margin-bottom: 14px;
+    .sidebar {
+      position: fixed; top: 0; left: -315px; width: 305px; max-width: 88vw;
+      height: 100%; background: #0e1410; border-right: 1px solid var(--border);
+      padding: 16px; z-index: 40; transition: 0.28s ease; overflow-y: auto;
     }
-    .card h2 { color: #d4af37; margin-bottom: 8px; font-size: 18px; }
+    .sidebar.aberto { left: 0; }
+    .sidebar-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #16e06b, #0b6e35);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; color: #051109;
+    }
+    .close-btn {
+      background: transparent; color: var(--muted); border: none;
+      font-size: 22px; cursor: pointer; padding: 4px 8px;
+    }
+
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .profile-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--neon);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .loja-banner {
+      display: block; text-decoration: none; color: #06130b;
+      background: linear-gradient(90deg, #16e06b, #0ec25b);
+      box-shadow: 0 0 18px var(--neon-glow);
+      border-radius: 11px; padding: 10px 12px; font-weight: bold;
+    }
+    .loja-banner small { display: block; font-weight: normal; opacity: 0.9; margin-top: 2px; }
+
+    .search-input {
+      width: 100%; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; margin-bottom: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--neon); }
+
+    .sec-label {
+      font-size: 12px; color: var(--neon); font-weight: bold;
+      margin: 12px 0 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .atalhos-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+    }
+    .mini-tile {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 4px; text-align: center;
+      color: var(--text); font-size: 11px; cursor: pointer;
+    }
+    .mini-tile span { display: block; font-size: 16px; margin-bottom: 3px; }
+
+    .menu-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .menu-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .tile-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; color: var(--text);
+      text-align: center; font-size: 12px; cursor: pointer;
+    }
+    .tile-btn:hover { border-color: var(--neon); }
+    .tile-btn span { display: block; font-size: 18px; margin-bottom: 4px; }
+
+    /* Conteúdo principal */
+    main { max-width: 780px; margin: auto; padding: 16px; }
+    .view { display: none; animation: fade 0.2s ease; }
+    .view.ativa { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .dash-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px; text-align: left;
+      color: var(--text); cursor: pointer; transition: 0.2s;
+    }
+    .dash-card:hover { border-color: var(--neon); }
+    .dash-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+    .dash-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .dash-card p { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Caixa com borda verde neon */
+    .neon-box {
+      background: var(--surface);
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 18px rgba(22, 224, 107, 0.14);
+      border-radius: 16px; padding: 14px; margin-bottom: 16px;
+    }
+    .neon-header { font-size: 13px; color: var(--neon); font-weight: bold; margin-bottom: 10px; }
+    .accordion-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; margin-bottom: 8px; overflow: hidden;
+    }
+    .accordion-item:last-child { margin-bottom: 0; }
+    .accordion-btn {
+      width: 100%; background: transparent; border: none; color: var(--text);
+      padding: 13px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; font-weight: bold; cursor: pointer; text-align: left;
+    }
+    .accordion-body {
+      display: none; padding: 0 14px 13px; font-size: 13px; color: var(--muted); line-height: 1.45;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 18px; color: var(--neon); margin-bottom: 8px; }
+    .grupo-titulo {
+      color: var(--gold); font-size: 13px; font-weight: bold;
+      margin: 14px 0 6px; padding-bottom: 4px;
+      border-bottom: 1px solid var(--border); text-transform: uppercase;
+    }
     .item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid #29382c;
+      gap: 10px; padding: 10px 0; border-bottom: 1px solid #1b271e;
     }
     .item:last-child { border-bottom: none; }
-    .btn-link {
-      display: inline-block; background: #2e7d32; color: #fff;
-      text-decoration: none; padding: 10px 16px; border-radius: 6px;
-      font-weight: bold; margin-top: 10px; text-align: center;
+    .item small { color: var(--muted); }
+    .preco { color: var(--neon); font-weight: bold; font-size: 14px; }
+    .btn {
+      display: inline-block; text-decoration: none; border: none; cursor: pointer;
+      border-radius: 8px; padding: 8px 12px; font-weight: bold; font-size: 13px;
     }
-    .btn-discord { background: #5865F2; width: 100%; }
-    .btn-comprar { background: #d4af37; color: #111; padding: 6px 12px; font-size: 13px; margin-top: 0; }
+    .btn-neon { background: var(--neon); color: #051209; }
+    .btn-discord { background: #5865F2; color: #fff; width: 100%; text-align: center; padding: 11px; margin-top: 10px; }
+    .btn-verde { background: #1f7a3e; color: #fff; width: 100%; text-align: center; padding: 11px; margin-top: 8px; }
+
+    .log-row {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    input, select {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 10px; margin-bottom: 10px;
+    }
+
+    /* Barra inferior com LOJA central destacada */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: #0d130f; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+      padding: 6px 4px 8px;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 11px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; padding: 4px 0;
+    }
+    .nav-btn.ativo { color: var(--neon); font-weight: bold; }
+    .nav-btn span { font-size: 18px; }
+    .loja-fab-wrap { display: flex; flex-direction: column; align-items: center; margin-top: -22px; }
+    .loja-fab {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--neon); color: #06130b; border: 3px solid var(--bg);
+      box-shadow: 0 0 16px var(--neon-glow);
+      font-size: 20px; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .loja-label { font-size: 11px; color: var(--neon); font-weight: bold; margin-top: 2px; }
   </style>
 </head>
 <body>
 
   <header>
-    <button class="menu-btn" onclick="toggleMenu()">☰ Categorias</button>
-    <span class="titulo">EB Kill / Davi</span>
+    <div class="header-left">
+      <button class="icon-btn" onclick="toggleMenu()">☰</button>
+      <span class="header-title" id="headerTitle">Início</span>
+    </div>
+    <span class="badge-eb">EB KILL / DAVI</span>
   </header>
 
   <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-  <nav class="sidebar" id="sidebar">
-    <h3>📂 CATEGORIAS DO EB</h3>
-    <button onclick="abrirAba('inicio')">🏠 Início & Alistamento</button>
-    <button onclick="abrirAba('patentes')">🎖️ Comprar Patentes</button>
-    <button onclick="abrirAba('adicionais')">⚡ Adicionais & Cursos</button>
-    <button onclick="abrirAba('regras')">📜 Regras & Discord</button>
-    <button onclick="toggleMenu()" style="background:#5c2020; margin-top:20px;">✖ Fechar Menu</button>
-  </nav>
+  <!-- Menu lateral completo -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-box">
+        <div class="brand-logo">EB</div>
+        <strong>EB KILL / DAVI</strong>
+      </div>
+      <button class="close-btn" onclick="toggleMenu()">✕</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-row">
+        <div class="avatar">🎖️</div>
+        <div>
+          <div style="font-weight:bold;">dudu09aa</div>
+          <small style="color:var(--muted);">[GEN EX] Comando Geral EB</small>
+        </div>
+      </div>
+      <a class="loja-banner" href="#loja" onclick="irPara('loja'); toggleMenu(); return false;">
+        🛒 Loja de Patentes & Divisões
+        <small>Patentes de R$ 30 até R$ 3.000</small>
+      </a>
+    </div>
+
+    <input class="search-input" type="search" placeholder="🔍 Para onde vamos?" oninput="filtrarMenu(this.value)" />
+
+    <div class="sec-label">Atalhos</div>
+    <div class="atalhos-grid">
+      <button class="mini-tile" onclick="irPara('agenda'); toggleMenu();"><span>📅</span>Agenda</button>
+      <button class="mini-tile" onclick="irPara('entregar'); toggleMenu();"><span>🏅</span>Entregar</button>
+      <button class="mini-tile" onclick="irPara('cdp'); toggleMenu();"><span>⏳</span>CDP</button>
+      <button class="mini-tile" onclick="irPara('hierarquia'); toggleMenu();"><span>📊</span>Hierarq...</button>
+    </div>
+
+    <div class="sec-label">Minha carreira <span>⌄</span></div>
+    <div class="menu-grid-3">
+      <button class="tile-btn" onclick="irPara('codigos'); toggleMenu();"><span>🔑</span>Códigos</button>
+      <button class="tile-btn" onclick="irPara('cdp'); toggleMenu();"><span>⏳</span>CDP</button>
+      <button class="tile-btn" onclick="irPara('historico'); toggleMenu();"><span>📜</span>Histórico</button>
+    </div>
+
+    <div class="sec-label">Quartel <span>⌄</span></div>
+    <div class="menu-grid-3">
+      <button class="tile-btn" onclick="irPara('agenda'); toggleMenu();"><span>📅</span>Agenda</button>
+      <button class="tile-btn" onclick="irPara('regras'); toggleMenu();"><span>💬</span>Discord</button>
+      <button class="tile-btn" onclick="irPara('hierarquia'); toggleMenu();"><span>📊</span>Hierarquia</button>
+    </div>
+    <div class="menu-grid-2">
+      <button class="tile-btn" onclick="irPara('registros'); toggleMenu();"><span>📋</span>Registro de Ações</button>
+      <button class="tile-btn" onclick="irPara('regras'); toggleMenu();"><span>📖</span>Regras & Docs</button>
+    </div>
+
+    <div class="sec-label">Comando <span>⌄</span></div>
+    <div class="menu-grid-2">
+      <button class="tile-btn" onclick="irPara('entregar'); toggleMenu();"><span>🏅</span>Entregar Patente</button>
+      <button class="tile-btn" onclick="irPara('divisoes'); toggleMenu();"><span>🛡️</span>Divisões</button>
+    </div>
+
+    <div class="sec-label">Ajuda <span>⌄</span></div>
+    <div class="menu-grid-2">
+      <button class="tile-btn" onclick="irPara('novidades'); toggleMenu();"><span>✨</span>Novidades</button>
+      <button class="tile-btn" onclick="irPara('bugs'); toggleMenu();"><span>🐞</span>Bugs e Ideias</button>
+    </div>
+  </aside>
 
   <main>
-    <!-- ABA INÍCIO -->
-    <section id="inicio" class="aba ativa">
+    <!-- INÍCIO -->
+    <section id="inicio" class="view ativa">
+      <div class="grid-2">
+        <button class="dash-card" onclick="irPara('entregar')">
+          <span class="dash-icon">🏅</span>
+          <h3>Entregar Patente</h3>
+          <p>Promova os aprovados do treino e registre a entrega</p>
+        </button>
+        <button class="dash-card" onclick="irPara('divisoes')">
+          <span class="dash-icon">🛡️</span>
+          <h3>Patentes nas Divisões</h3>
+          <p>Promova e aceite membros na sua divisão oficial</p>
+        </button>
+        <button class="dash-card" onclick="irPara('cdp')">
+          <span class="dash-icon">⏳</span>
+          <h3>Capacitação (CDP)</h3>
+          <p>Quem espera capacitação e tempo de instrução</p>
+        </button>
+        <button class="dash-card" onclick="irPara('hierarquia')">
+          <span class="dash-icon">📊</span>
+          <h3>Hierarquia</h3>
+          <p>Todas as patentes, cargos e divisões do EB</p>
+        </button>
+        <button class="dash-card" onclick="irPara('registros')">
+          <span class="dash-icon">📋</span>
+          <h3>Registro de Ações</h3>
+          <p>Tudo o que foi feito no quartel, com comprovante</p>
+        </button>
+        <button class="dash-card" onclick="irPara('loja')">
+          <span class="dash-icon">💰</span>
+          <h3>Loja de Patentes</h3>
+          <p>Patentes de R$ 30 a R$ 3.000 e adicionais</p>
+        </button>
+      </div>
+
+      <div class="neon-box">
+        <div class="neon-header">ⓘ Sobre o painel</div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            <span>🏛️ O que é o EB KILL / DAVI</span><span>⌄</span>
+          </button>
+          <div class="accordion-body">
+            Painel militar interativo do Exército Brasileiro do Kill/Davi para organizar patentes, treinos, capacitação (CDP), divisões e compras no Roblox/Discord.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            <span>🛡️ Níveis de acesso</span><span>⌄</span>
+          </button>
+          <div class="accordion-body">
+            Praças, Sargentos, Oficiais, Generais, Alto Comando/Elite e Direção possuem funções próprias dentro do RP e da administração do grupo.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            <span>📖 Como usar cada ferramenta</span><span>⌄</span>
+          </button>
+          <div class="accordion-body">
+            Use o menu inferior ou o menu lateral para acessar a Loja, Entregar Patente, CDP, Hierarquia, Agenda, Registro de Ações e Regras.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            <span>📋 Diretrizes de uso</span><span>⌄</span>
+          </button>
+          <div class="accordion-body">
+            Mantenha postura militar, respeite superiores, evite anti-RP e abra ticket no Discord anexando comprovantes quando necessário.
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            <span>⚖️ Documentos legais</span><span>⌄</span>
+          </button>
+          <div class="accordion-body">
+            Regulamento interno do EB Kill/Davi, normas de conduta no Roblox e termos de compra de patentes e adicionais.
+          </div>
+        </div>
+      </div>
+
       <div class="card">
-        <h2>EXÉRCITO BRASILEIRO DO KILL/DAVI</h2>
-        <p>Aliste-se já e faça parte da nossa comunidade oficial no Roblox e no Discord!</p>
-        <a class="btn-link btn-discord" href="https://discord.gg/hzzgMvHaV" target="_blank">Entrar no Discord Oficial</a>
-        <a class="btn-link" style="width:100%;" href="https://www.roblox.com" target="_blank">Entrar no Grupo / Jogo Roblox</a>
+        <h2>Alistamento & Comunidade</h2>
+        <p style="color:var(--muted); font-size:13px;">Entre no Discord oficial e no grupo/jogo do Roblox para participar das formações e treinos.</p>
+        <a class="btn btn-discord" href="https://discord.gg/hzzgMvHaV" target="_blank">Entrar no Discord Oficial</a>
+        <a class="btn btn-verde" href="https://www.roblox.com" target="_blank">Entrar no Grupo / Jogo Roblox</a>
       </div>
     </section>
 
-    <!-- ABA PATENTES -->
-    <section id="patentes" class="aba">
+    <!-- LOJA DE PATENTES (R$ 30 a R$ 3.000) -->
+    <section id="loja" class="view">
       <div class="card">
-        <h2>🎖️ LOJA DE PATENTES</h2>
-        <p style="font-size:13px; color:#ccc; margin-bottom:10px;">Ao comprar a Gamepass, entre no jogo ou abra ticket no Discord com o comprovante.</p>
-        <div class="item">
-          <div><strong>Cabo</strong><br><small>Acesso a formações básicas</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
-        </div>
-        <div class="item">
-          <div><strong>3º Sargento</strong><br><small>Pode aplicar treinamentos</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
-        </div>
-        <div class="item">
-          <div><strong>Aspirante a Oficial</strong><br><small>Comando de pelotão</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
-        </div>
-        <div class="item">
-          <div><strong>General</strong><br><small>Alto Comando do EB</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Comprar</a>
-        </div>
-      </div>
-    </section>
+        <h2>🎖️ LOJA DE PATENTES & HIERARQUIA</h2>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+          Valores de R$ 30 a R$ 3.000. Após a compra, abra ticket no Discord com nick do Roblox e comprovante.
+        </p>
 
-    <!-- ABA ADICIONAIS -->
-    <section id="adicionais" class="aba">
-      <div class="card">
-        <h2>⚡ ADICIONAIS & DIVISÕES</h2>
+        <div class="grupo-titulo">🔰 Praças & Base da Tropa</div>
         <div class="item">
-          <div><strong>Passe BPE / Polícia do Exército</strong><br><small>Equipamento exclusivo</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Adquirir</a>
+          <div><strong>(REC) Recruta</strong><br><small>Porta de entrada para a tropa</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 30</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
         </div>
         <div class="item">
-          <div><strong>Armamento Pesado / VIP</strong><br><small>Itens extras no quartel</small></div>
-          <a class="btn-link btn-comprar" href="https://www.roblox.com" target="_blank">Adquirir</a>
+          <div><strong>(SLD) Soldado</strong><br><small>Efetivo base em serviço</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 55</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
         </div>
-      </div>
-    </section>
+        <div class="item">
+          <div><strong>(CB) Cabo</strong><br><small>Liderança inicial de esquadra</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 90</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
+        </div>
 
-    <!-- ABA REGRAS -->
-    <section id="regras" class="aba">
-      <div class="card">
-        <h2>📜 REGRAS E INFORMAÇÕES</h2>
-        <p>• Respeite sempre a hierarquia e os superiores.<br>
-           • Proibido RDM, VDM ou qualquer tipo de Anti-RP.<br>
-           • Compras de patentes são vinculadas ao seu nick no Roblox.</p>
-        <a class="btn-link btn-discord" href="https://discord.gg/hzzgMvHaV" target="_blank">Abrir Ticket no Discord</a>
-      </div>
-    </section>
-  </main>
+        <div class="grupo-titulo">🎯 Subtenentes & Sargentos</div>
+        <div class="item">
+          <div><strong>(3º SGT) Terceiro Sargento</strong><br><small>Auxiliar de instrução e patrulha</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 135</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
+        </div>
+        <div class="item">
+          <div><strong>(2º SGT) Segundo Sargento</strong><br><small>Aplicação de treinamentos</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 185</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
+        </div>
+        <div class="item">
+          <div><strong>(1º SGT) Primeiro Sargento</strong><br><small>Coordenação tática de tropa</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 240</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
+        </div>
+        <div class="item">
+          <div><strong>(ST) Subtenente</strong><br><small>Posto máximo de praças e supervisão</small></div>
+          <div style="text-align:right;"><div class="preco">R$ 310</div><a class="btn btn-neon" href="https://www.roblox.com" target="_blank">Comprar</a></div>
+        </div>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById('sidebar').classList.toggle('aberto');
-      document.getElementById('overlay').classList.toggle('ativo');
-    }
-    function abrirAba(id) {
-      document.querySelectorAll('.aba').forEach(el => el.classList.remove('ativa'));
-      document.getElementById(id).classList.add('ativa');
-      toggleMenu();
-    }
-  </script>
-</body>
-</html>
+        <div class="grupo-titulo">🛡️ Oficiais Subalternos & Formação</div>
+        <div class="item">
+          <div><strong>(CT) Cadete</strong><br><small>Formação de oficiais</small></div>
+          <div style="text-align:right;"><div 
